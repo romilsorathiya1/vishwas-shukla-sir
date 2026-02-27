@@ -1,0 +1,135 @@
+.footer {
+    border-top: 1px solid var(--border);
+    background: rgba(10, 15, 44, 0.98);
+    padding: 60px 0 0;
+}
+
+.inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+}
+
+/* Brand */
+.logoRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.logoIcon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+.logoText {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+.tagline {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
+/* Column title */
+.colTitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+}
+
+/* Links */
+.linkList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footLink {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.footLink:hover {
+    color: var(--teal);
+}
+
+/* Contact */
+.contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contactItem {
+    font-size: 0.87rem;
+    color: var(--text-secondary);
+}
+
+/* Bottom bar */
+.bottom {
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.copy {
+    font-size: 0.8rem;
+    color: var(--gray-400);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.heart {
+    color: #e11d48;
+}
+
+.topBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(0, 180, 216, 0.1);
+    border: 1px solid rgba(0, 180, 216, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.topBtn:hover {
+    background: rgba(0, 180, 216, 0.2);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}

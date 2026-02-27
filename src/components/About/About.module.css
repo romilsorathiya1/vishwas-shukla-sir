@@ -1,0 +1,90 @@
+.about {
+    position: relative;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.bio {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.85;
+}
+
+/* Details */
+.details {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detailRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.detailIcon {
+    color: var(--teal);
+    flex-shrink: 0;
+}
+
+.detailLabel {
+    color: var(--text-secondary);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.detailValue {
+    color: var(--text-primary);
+}
+
+/* Value cards */
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.valCard {
+    position: relative;
+    overflow: hidden;
+}
+
+.valNum {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(0, 180, 216, 0.08);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    line-height: 1;
+    user-select: none;
+}
+
+.valTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.valDesc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+@media (max-width: 880px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}

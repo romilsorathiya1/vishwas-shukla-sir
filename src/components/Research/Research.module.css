@@ -1,0 +1,110 @@
+.research {
+    background: var(--navy-mid);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.pubCard {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pubTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pubIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(0, 180, 216, 0.1);
+    border: 1px solid rgba(0, 180, 216, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+}
+
+.pubType {
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.pubTitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.5;
+}
+
+.pubJournal {
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-style: italic;
+    font-family: 'Crimson Pro', serif;
+}
+
+.pubMeta {
+    display: flex;
+    gap: 16px;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--gray-400);
+}
+
+.tags {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.viewBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 180, 216, 0.2);
+    background: transparent;
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    width: fit-content;
+    font-family: 'Inter', sans-serif;
+}
+
+.viewBtn:hover {
+    background: rgba(0, 180, 216, 0.08);
+    border-color: rgba(0, 180, 216, 0.4);
+}
+
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

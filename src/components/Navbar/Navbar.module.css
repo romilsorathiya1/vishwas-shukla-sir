@@ -1,0 +1,139 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 18px 0;
+    transition: all 0.4s ease;
+}
+
+.scrolled {
+    background: rgba(10, 15, 44, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 12px 0;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.inner {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    color: var(--white);
+    white-space: nowrap;
+}
+
+.logoIcon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+.logo strong {
+    color: var(--teal);
+}
+
+/* Links */
+.links {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    margin-left: auto;
+}
+
+.link {
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.link:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.linkActive {
+    color: var(--teal) !important;
+    background: rgba(0, 180, 216, 0.1) !important;
+}
+
+/* CTA */
+.cta {
+    margin-left: 8px;
+    padding: 9px 22px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Mobile Toggle */
+.toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    margin-left: auto;
+}
+
+/* Mobile Menu */
+.mobileMenu {
+    overflow: hidden;
+    background: rgba(10, 15, 44, 0.97);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 8px 24px 16px;
+}
+
+.mobileLink {
+    padding: 12px 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+}
+
+.mobileLink:last-child {
+    border-bottom: none;
+}
+
+.mobileLink:hover {
+    color: var(--teal);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    .links,
+    .cta {
+        display: none;
+    }
+
+    .toggle {
+        display: flex;
+    }
+}

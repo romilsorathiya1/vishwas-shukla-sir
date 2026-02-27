@@ -1,0 +1,111 @@
+.skills {
+    background: var(--navy-mid);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.catCard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.catHeader {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.catEmoji {
+    font-size: 1.6rem;
+}
+
+.catTitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+/* Bars */
+.bars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.barItem {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.barLabel {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+}
+
+.barPct {
+    color: var(--teal);
+    font-weight: 600;
+}
+
+.barTrack {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.barFill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--teal-dark), var(--teal));
+    box-shadow: 0 0 10px rgba(0, 180, 216, 0.4);
+}
+
+/* Soft Skills */
+.softWrap {
+    border-top: 1px solid var(--border);
+    padding-top: 48px;
+}
+
+.softTitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 24px;
+}
+
+.softGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.softTag {
+    font-size: 0.85rem;
+    padding: 8px 18px;
+    transition: all 0.25s ease;
+    cursor: default;
+}
+
+.softTag:hover {
+    background: rgba(0, 180, 216, 0.2);
+    border-color: rgba(0, 180, 216, 0.4);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
