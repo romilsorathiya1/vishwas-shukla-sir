@@ -1,23 +1,25 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, GraduationCap } from 'lucide-react';
+import { Menu, X, GraduationCap, Sun, Moon } from 'lucide-react';
+import { useTheme } from '@/context/ThemeContext';
 import styles from './Navbar.module.css';
 
 const navLinks = [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
     { label: 'Education', href: '#education' },
-    { label: 'Research', href: '#research' },
+    { label: 'Articles', href: '#research' },
     { label: 'Courses', href: '#courses' },
+    { label: 'Projects', href: '#projects' },
     { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
 ];
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [active, setActive] = useState('home');
     const [menuOpen, setMenuOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 50);
@@ -58,9 +60,18 @@ export default function Navbar() {
                     ))}
                 </ul>
 
+                {/* Theme Toggle */}
+                <button
+                    className={styles.themeToggle}
+                    onClick={toggleTheme}
+                    aria-label="Toggle theme"
+                >
+                    {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+                </button>
+
                 {/* CTA Button */}
                 <a href="#contact" className={`btn-primary ${styles.cta}`}>
-                    Hire Me
+                    Contact
                 </a>
 
                 {/* Mobile Toggle */}
@@ -95,3 +106,4 @@ export default function Navbar() {
         </motion.nav>
     );
 }
+

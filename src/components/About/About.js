@@ -4,11 +4,11 @@ import { MapPin, Mail, Phone, Languages, Target } from 'lucide-react';
 import styles from './About.module.css';
 
 const details = [
-    { icon: <MapPin size={16} />, label: 'Location', value: 'India' },
-    { icon: <Mail size={16} />, label: 'Email', value: 'vishwas.shukla@edu.in' },
-    { icon: <Phone size={16} />, label: 'Phone', value: '+91 98XXXXXXXX' },
-    { icon: <Languages size={16} />, label: 'Languages', value: 'Hindi, English' },
-    { icon: <Target size={16} />, label: 'Speciality', value: 'Higher Education & Research' },
+    { icon: <MapPin size={16} />, label: 'Location', value: 'Ahmedabad, Gujarat, India' },
+    { icon: <Mail size={16} />, label: 'Email', value: 'vishwas.shukla1712@gmail.com' },
+    { icon: <Phone size={16} />, label: 'Phone', value: '+91 9409595954' },
+    { icon: <Languages size={16} />, label: 'Languages', value: 'Gujarati, Hindi, English' },
+    { icon: <Target size={16} />, label: 'Speciality', value: 'AI & ML | Research Interest: LLMs / Federated Learning' },
 ];
 
 const vals = [

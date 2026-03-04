@@ -1,61 +1,65 @@
 'use client';
 import { motion } from 'framer-motion';
+import { Code2, Database, Wrench, Lightbulb } from 'lucide-react';
 import styles from './Skills.module.css';
 
 const categories = [
     {
-        title: 'Teaching & Pedagogy',
-        icon: '🎓',
+        title: 'Languages',
+        icon: <Code2 size={24} />,
         skills: [
-            { name: 'Curriculum Design', level: 95 },
-            { name: 'Lecture Delivery', level: 98 },
-            { name: 'Student Assessment', level: 90 },
-            { name: 'Blended Learning', level: 85 },
+            'Python',
+            'SQL',
+            'Java',
+            'C',
         ],
     },
     {
-        title: 'Research Competencies',
-        icon: '🔬',
+        title: 'Libraries & Frameworks',
+        icon: <Database size={24} />,
         skills: [
-            { name: 'Qualitative Research', level: 92 },
-            { name: 'Academic Writing', level: 96 },
-            { name: 'Data Analysis', level: 80 },
-            { name: 'Grant Proposal Writing', level: 82 },
+            'NumPy',
+            'Pandas',
+            'Flask',
+            'Django',
+            'OpenCV',
+            'Matplotlib',
+            'NLTK',
         ],
     },
     {
-        title: 'Leadership & Mentoring',
-        icon: '🤝',
+        title: 'Tools',
+        icon: <Wrench size={24} />,
         skills: [
-            { name: 'Faculty Mentoring', level: 90 },
-            { name: 'Department Coordination', level: 88 },
-            { name: 'Workshop Facilitation', level: 93 },
-            { name: 'Community Outreach', level: 78 },
+            'Git',
+            'Docker',
+            'Power BI',
         ],
     },
     {
-        title: 'Technology & Tools',
-        icon: '💻',
+        title: 'Interests',
+        icon: <Lightbulb size={24} />,
         skills: [
-            { name: 'LMS Platforms (Moodle)', level: 85 },
-            { name: 'Presentation Software', level: 95 },
-            { name: 'SPSS / Research Tools', level: 75 },
-            { name: 'Video Lectures / MOOC', level: 80 },
+            'Gen AI',
+            'Machine Learning',
+            'Federated Learning',
+            'Deep Learning',
+            'NLP',
+            'Blockchain',
+            'Web Dev',
+            'Finance',
         ],
     },
 ];
 
 const softSkills = [
-    'Critical Thinking', 'Empathy', 'Communication', 'Time Management',
-    'Leadership', 'Adaptability', 'Problem Solving', 'Collaboration',
-    'Creativity', 'Cross-cultural Awareness',
 ];
 
 const fadeUp = (i) => ({
-    initial: { opacity: 0, y: 24 },
+    initial: { opacity: 0, y: 30 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true },
-    transition: { duration: 0.55, delay: i * 0.1 },
+    transition: { duration: 0.6, delay: i * 0.1 },
 });
 
 export default function Skills() {
@@ -68,52 +72,34 @@ export default function Skills() {
                 </h2>
                 <div className="divider" />
 
-                {/* Skill bars */}
                 <div className={styles.grid}>
                     {categories.map((cat, i) => (
-                        <motion.div key={cat.title} {...fadeUp(i)} className={`card ${styles.catCard}`}>
+                        <motion.div key={cat.title} {...fadeUp(i)} className={styles.catCard}>
                             <div className={styles.catHeader}>
-                                <span className={styles.catEmoji}>{cat.icon}</span>
+                                <div className={styles.iconWrap}>
+                                    {cat.icon}
+                                </div>
                                 <h3 className={styles.catTitle}>{cat.title}</h3>
                             </div>
-                            <div className={styles.bars}>
+
+                            <div className={styles.skillWrap}>
                                 {cat.skills.map((s, j) => (
-                                    <div key={s.name} className={styles.barItem}>
-                                        <div className={styles.barLabel}>
-                                            <span>{s.name}</span>
-                                            <span className={styles.barPct}>{s.level}%</span>
-                                        </div>
-                                        <div className={styles.barTrack}>
-                                            <motion.div
-                                                className={styles.barFill}
-                                                initial={{ width: 0 }}
-                                                whileInView={{ width: `${s.level}%` }}
-                                                viewport={{ once: true }}
-                                                transition={{ duration: 1.0, delay: i * 0.1 + j * 0.05, ease: 'easeOut' }}
-                                            />
-                                        </div>
-                                    </div>
+                                    <motion.div
+                                        key={s}
+                                        className={styles.skillTag}
+                                        initial={{ opacity: 0, scale: 0.95 }}
+                                        whileInView={{ opacity: 1, scale: 1 }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 0.3, delay: i * 0.1 + j * 0.05 }}
+                                    >
+                                        {s}
+                                    </motion.div>
                                 ))}
                             </div>
                         </motion.div>
                     ))}
                 </div>
 
-                {/* Soft skills */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.4 }}
-                    className={styles.softWrap}
-                >
-                    <h3 className={styles.softTitle}>Soft Skills</h3>
-                    <div className={styles.softGrid}>
-                        {softSkills.map((s) => (
-                            <span key={s} className={`tag ${styles.softTag}`}>{s}</span>
-                        ))}
-                    </div>
-                </motion.div>
             </div>
         </section>
     );

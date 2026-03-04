@@ -11,7 +11,7 @@
 .courseCard {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     cursor: default;
 }
 
@@ -21,26 +21,20 @@
     justify-content: space-between;
 }
 
-.code {
+.badge {
     font-size: 0.73rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 4px 12px;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
     border-radius: 50px;
-}
-
-.level {
-    font-size: 0.75rem;
-    color: var(--gray-400);
-    font-weight: 500;
 }
 
 .title {
     font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--white);
-    line-height: 1.45;
+    line-height: 1.4;
 }
 
 .desc {
@@ -50,22 +44,18 @@
     flex: 1;
 }
 
-.stats {
+.meta {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     flex-wrap: wrap;
 }
 
-.stat {
+.metaItem {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.78rem;
+    gap: 6px;
+    font-size: 0.8rem;
     color: var(--gray-400);
-}
-
-.rating {
-    color: #F4C842;
 }
 
 .moreBtn {
@@ -73,15 +63,14 @@
     align-items: center;
     gap: 5px;
     padding: 8px 0;
-    background: transparent;
-    border: none;
     color: var(--teal);
     font-family: 'Inter', sans-serif;
-    font-size: 0.83rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     transition: gap 0.2s;
     width: fit-content;
+    margin-top: auto;
 }
 
 .moreBtn:hover {

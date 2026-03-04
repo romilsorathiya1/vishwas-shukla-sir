@@ -10,101 +10,71 @@
 }
 
 .catCard {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px;
+    transition: all 0.2s;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+}
+
+.catCard:hover {
+    border-color: rgba(0, 180, 216, 0.4);
+    background: rgba(255, 255, 255, 0.03);
 }
 
 .catHeader {
     display: flex;
     align-items: center;
-    gap: 14px;
-}
-
-.catEmoji {
-    font-size: 1.6rem;
-}
-
-.catTitle {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--white);
-}
-
-/* Bars */
-.bars {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.barItem {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.barLabel {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-}
-
-.barPct {
-    color: var(--teal);
-    font-weight: 600;
-}
-
-.barTrack {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.barFill {
-    height: 100%;
-    border-radius: 3px;
-    background: linear-gradient(90deg, var(--teal-dark), var(--teal));
-    box-shadow: 0 0 10px rgba(0, 180, 216, 0.4);
-}
-
-/* Soft Skills */
-.softWrap {
-    border-top: 1px solid var(--border);
-    padding-top: 48px;
-}
-
-.softTitle {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--white);
+    gap: 12px;
     margin-bottom: 24px;
 }
 
-.softGrid {
+.iconWrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: rgba(0, 180, 216, 0.1);
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    color: var(--teal);
+    flex-shrink: 0;
 }
 
-.softTag {
+.catTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+}
+
+/* Skill Tags */
+.skillWrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skillTag {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 6px;
     font-size: 0.85rem;
-    padding: 8px 18px;
-    transition: all 0.25s ease;
+    transition: all 0.2s;
     cursor: default;
 }
 
-.softTag:hover {
-    background: rgba(0, 180, 216, 0.2);
-    border-color: rgba(0, 180, 216, 0.4);
-    transform: translateY(-2px);
+.skillTag:hover {
+    background: rgba(0, 180, 216, 0.1);
+    color: var(--teal);
+    border-color: rgba(0, 180, 216, 0.3);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .grid {
         grid-template-columns: 1fr;
     }

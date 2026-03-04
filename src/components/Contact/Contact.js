@@ -5,9 +5,9 @@ import { Mail, Phone, MapPin, Send, CheckCircle, Linkedin, Twitter, Globe } from
 import styles from './Contact.module.css';
 
 const contactInfo = [
-    { icon: <Mail size={20} />, label: 'Email', value: 'vishwas.shukla@edu.in', href: 'mailto:vishwas.shukla@edu.in' },
-    { icon: <Phone size={20} />, label: 'Phone', value: '+91 98XXXXXXXX', href: 'tel:+9198XXXXXXXX' },
-    { icon: <MapPin size={20} />, label: 'Location', value: 'India', href: '#' },
+    { icon: <Mail size={20} />, label: 'Email', value: 'vishwas.shukla1712@gmail.com', href: 'mailto:vishwas.shukla1712@gmail.com' },
+    { icon: <Phone size={20} />, label: 'Phone', value: '+91 9409595954', href: 'tel:+919409595954' },
+    { icon: <MapPin size={20} />, label: 'Location', value: 'Ahmedabad, Gujarat, India', href: '#' },
 ];
 
 const socials = [

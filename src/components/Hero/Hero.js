@@ -1,12 +1,13 @@
 'use client';
 import { motion } from 'framer-motion';
 import { Download, Mail, ChevronDown, BookOpen, Award, Users } from 'lucide-react';
+import Image from 'next/image';
 import styles from './Hero.module.css';
 
 const stats = [
-    { icon: <BookOpen size={20} />, value: '15+', label: 'Years Teaching' },
-    { icon: <Award size={20} />, value: '40+', label: 'Publications' },
-    { icon: <Users size={20} />, value: '5K+', label: 'Students Mentored' },
+    { icon: <BookOpen size={20} />, value: '5+', label: 'Years Teaching' },
+    { icon: <Award size={20} />, value: '10+', label: 'Articles & Blogs' },
+    { icon: <Users size={20} />, value: '1000+', label: 'Students Mentored' },
 ];
 
 const fadeUp = (delay = 0) => ({
@@ -78,14 +79,20 @@ export default function Hero() {
                     <div className={styles.avatarCard}>
                         <div className={styles.avatarRing} />
                         <div className={styles.avatar}>
-                            <span className={styles.avatarInitials}>VS</span>
+                            <Image
+                                src="/vishwas-photo.png"
+                                alt="Prof. Vishwas Shukla"
+                                fill
+                                style={{ objectFit: 'cover' }}
+                                priority
+                            />
                         </div>
                         {/* Floating badges */}
                         <div className={`${styles.floatBadge} ${styles.floatBadge1}`}>
                             <Award size={14} /> Academic Excellence
                         </div>
                         <div className={`${styles.floatBadge} ${styles.floatBadge2}`}>
-                            <BookOpen size={14} /> PhD Qualified
+                            <BookOpen size={14} /> PhD Persuing
                         </div>
                     </div>
                 </motion.div>

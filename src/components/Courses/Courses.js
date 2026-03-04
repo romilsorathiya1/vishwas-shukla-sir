@@ -1,70 +1,9 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Clock, Users, Star, ChevronRight } from 'lucide-react';
+import { Clock, BookOpen, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import { courses } from '@/data/courses';
 import styles from './Courses.module.css';
-
-const courses = [
-    {
-        code: 'EDU 301',
-        title: 'Foundations of Educational Philosophy',
-        level: 'Undergraduate',
-        hours: 48,
-        students: 120,
-        rating: 4.9,
-        color: 'teal',
-        desc: 'Explore the philosophical traditions that underpin modern education — from Socrates to Dewey and beyond.',
-    },
-    {
-        code: 'EDU 501',
-        title: 'Advanced Curriculum Design',
-        level: 'Postgraduate',
-        hours: 60,
-        students: 45,
-        rating: 4.8,
-        color: 'gold',
-        desc: 'A graduate seminar on constructing rigorous, learner-centered curricula that meet 21st-century demands.',
-    },
-    {
-        code: 'EDU 402',
-        title: 'Research Methodology in Education',
-        level: 'Undergraduate / PG',
-        hours: 56,
-        students: 80,
-        rating: 4.7,
-        color: 'purple',
-        desc: 'Qualitative and quantitative research design tailored for educational inquiry and academic writing.',
-    },
-    {
-        code: 'EDU 610',
-        title: 'Technology-Enhanced Teaching',
-        level: 'Postgraduate',
-        hours: 40,
-        students: 55,
-        rating: 4.9,
-        color: 'green',
-        desc: 'Practical strategies for integrating EdTech tools — LMS, AI tutors, and blended models — into the classroom.',
-    },
-    {
-        code: 'EDU 211',
-        title: 'Classroom Communication & Ethics',
-        level: 'Undergraduate',
-        hours: 36,
-        students: 150,
-        rating: 4.6,
-        color: 'teal',
-        desc: 'Developing effective, ethical communication skills for educators in culturally diverse learning environments.',
-    },
-    {
-        code: 'EDU 702',
-        title: 'Doctoral Seminar: Education Policy',
-        level: 'Doctoral',
-        hours: 72,
-        students: 18,
-        rating: 5.0,
-        color: 'gold',
-        desc: 'Critical analysis of national and international education policies and their impact on academic institutions.',
-    },
-];
 
 const colorMap = {
     teal: { bg: 'rgba(0,180,216,0.1)', border: 'rgba(0,180,216,0.25)', text: '#00B4D8' },
@@ -90,39 +29,38 @@ export default function Courses() {
                 </h2>
                 <div className="divider" />
                 <p className="section-desc" style={{ marginBottom: '56px' }}>
-                    A curated set of courses taught at undergraduate, postgraduate, and doctoral levels —
-                    each reflecting my commitment to depth, rigor, and relevance.
+                    Currently teaching courses across undergraduate and postgraduate programs — each designed to bridge theory with hands-on practice.
                 </p>
 
                 <div className={styles.grid}>
                     {courses.map((c, i) => {
                         const col = colorMap[c.color];
                         return (
-                            <motion.div key={c.code} {...fadeUp(i)} className={`card ${styles.courseCard}`}>
+                            <motion.div key={c.slug} {...fadeUp(i)} className={`card ${styles.courseCard}`}>
                                 <div className={styles.top}>
                                     <span
-                                        className={styles.code}
+                                        className={styles.badge}
                                         style={{ background: col.bg, color: col.text, border: `1px solid ${col.border}` }}
                                     >
-                                        {c.code}
+                                        {c.className}
                                     </span>
-                                    <span className={styles.level}>{c.level}</span>
                                 </div>
 
                                 <h3 className={styles.title}>{c.title}</h3>
                                 <p className={styles.desc}>{c.desc}</p>
 
-                                <div className={styles.stats}>
-                                    <span className={styles.stat}><Clock size={13} />{c.hours} hrs</span>
-                                    <span className={styles.stat}><Users size={13} />{c.students} students</span>
-                                    <span className={`${styles.stat} ${styles.rating}`}>
-                                        <Star size={13} fill="currentColor" />{c.rating}
+                                <div className={styles.meta}>
+                                    <span className={styles.metaItem}>
+                                        <Clock size={14} /> {c.duration}
+                                    </span>
+                                    <span className={styles.metaItem}>
+                                        <BookOpen size={14} /> {c.className}
                                     </span>
                                 </div>
 
-                                <button className={styles.moreBtn}>
-                                    Learn More <ChevronRight size={15} />
-                                </button>
+                                <Link href={`/courses/${c.slug}`} className={styles.moreBtn}>
+                                    View Course <ChevronRight size={15} />
+                                </Link>
                             </motion.div>
                         );
                     })}
